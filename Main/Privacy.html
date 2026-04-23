@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нууцлалын бодлого</title>
+    <style>
+        /* --- STYLING --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 26px;
+            color: #222;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .last-updated {
+            text-align: right;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .accordion-item {
+            background: #ffffff;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #fafafa;
+        }
+
+        .item-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* The Plus Icon Logic */
+        .icon {
+            position: relative;
+            width: 16px;
+            height: 16px;
+        }
+        .icon::before, .icon::after {
+            content: "";
+            position: absolute;
+            background: #444;
+            transition: all 0.3s ease;
+        }
+        /* Horizontal line */
+        .icon::before {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+        /* Vertical line */
+        .icon::after {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        /* Content Area */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #fff;
+        }
+
+        .content-inner {
+            padding: 0 25px 25px 25px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+
+        /* Active State (Open) */
+        .accordion-item.active .accordion-content {
+            max-height: 1500px; /* Large enough for text */
+        }
+        
+        .accordion-item.active .icon::after {
+            transform: translateX(-50%) rotate(90deg);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="page-title">Нууцлалын бодлого</h1>
+    <div class="last-updated">Сүүлд шинэчлэгдсэн 2025/10/31</div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span class="item-text">Ерөнхий</span>
+            <span class="icon"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="content-inner">Энд ерөнхий нууцлалын талаарх мэдээлэл бичигдэнэ.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span class="item-text">1. Мэдээлэл цуглуулах, боловсруулах, ашиглах үндэслэл, зорилго</span>
+            <span class="icon"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="content-inner">Мэдээлэл цуглуулах зорилгын дэлгэрэнгүй тайлбар.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span class="item-text">2. Мэдээлэл хариуцагчийн холбоо барих мэдээлэл</span>
+            <span class="icon"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="content-inner">Компанийн хаяг, утас, и-мэйл зэрэг мэдээлэл энд байна.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span class="item-text">3. Цуглуулж, боловсруулж, ашиглах мэдээллийн жагсаалт</span>
+            <span class="icon"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="content-inner">Цуглуулдаг хувийн мэдээллүүдийн төрлүүд (нэр, утас гэх мэт).</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <span class="item-text">4. Хэрэглэгчийн мэдээллийг боловсруулах, ашиглах нөхцөл, хугацаа</span>
+            <span class="icon"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="content-inner">Мэдээллийг хэр удаан хадгалах болон ямар нөхцөлд ашиглах талаарх заалтууд.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle the clicking logic
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const currentItem = header.parentElement;
+            
+            // Toggle current item
+            currentItem.classList.toggle('active');
+            
+            // Optional: Close other items when one is opened
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                if (item !== currentItem) {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
